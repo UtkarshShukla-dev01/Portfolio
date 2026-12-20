@@ -1,14 +1,106 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utkarsh Shukla — Software Developer</title>
+<meta name="description" content="Utkarsh Shukla, software developer building full-stack web apps with React, Node.js, Express and PostgreSQL. Builder of CineBook, a live movie ticket booking system.">
+<meta property="og:title" content="Utkarsh Shukla — Software Developer">
+<meta property="og:description" content="React · Node.js · Express · PostgreSQL. Built and deployed CineBook, a live ticket booking app.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0b0f17;--card:#121926;--line:#22304a;--text:#e8eef7;--muted:#9fb0c7;--accent:#5eead4;--accent2:#93c5fd}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#16324a 0,transparent 60%),var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 40px}
+  nav .logo{font-weight:800;letter-spacing:.02em} nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+  nav a:hover{color:var(--accent)}
+  .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+  h1{font-size:clamp(38px,7vw,64px);line-height:1.05;margin:10px 0 14px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:19px;color:var(--muted);max-width:680px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--text)}
+  .btn.primary{background:var(--accent);color:#06231d;border-color:transparent}
+  .btn:hover{transform:translateY(-1px)}
+  section{margin-top:56px} h2{font-size:28px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px}
+  .card h3{margin:0 0 6px;font-size:22px} .status{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .card p{color:var(--muted)} .card ul{color:var(--muted);padding-left:20px} .card li{margin:6px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--accent2)}
+  .links a{color:var(--accent);font-weight:700;text-decoration:none;margin-right:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .skill h4{margin:0 0 8px;color:var(--accent)} .skill p{margin:0;color:var(--muted);font-size:15px}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:24px;color:var(--muted)}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo">Utkarsh Shukla</div><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+  <p class="eyebrow">Software Developer · Open to work</p>
+  <h1>I build full-stack web apps with <span class="grad">React, Node.js &amp; PostgreSQL.</span></h1>
+  <p class="lede">BE Computer Science, Bennett University (2025). I recently built and deployed CineBook — a live movie ticket booking system with seat holds and database-level double-booking prevention. Open to software developer roles, remote or relocation.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://cinebook-eight-iota.vercel.app">▶ Try CineBook live</a>
+    <a class="btn" href="https://github.com/UtkarshShukla-dev01">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/utkarsh-shukla-b33bb323b/">LinkedIn</a>
+    <a class="btn" href="mailto:utkarshshukla.cse@gmail.com">Email me</a>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+      <p class="status">● Live</p>
+      <h3>🎬 CineBook — Movie Ticket Booking System</h3>
+      <p>Full-stack ticket booking app: browse movies and shows, pick seats on a visual 80-seat map, hold them for 10 minutes while you check out, then confirm or cancel. React frontend on Vercel, Express API and PostgreSQL on Render.</p>
+      <ul>
+        <li><strong>The hard problem:</strong> two people booking the same seat at the same second. Solved inside PostgreSQL with a partial unique index plus transactional booking — exactly one wins, the other gets a clean error, no partial holds.</li>
+        <li>JWT auth with bcrypt password hashing; owner-only bookings.</li>
+        <li>Server-side pricing (premium seats 1.5×, money in integer paise) — the client never sets the price.</li>
+        <li>Mock payment gateway with card/UPI test flows, including decline and retry.</li>
+        <li>Automated tests across server and client; production database auto-runs schema and seed on deploy.</li>
+      </ul>
+      <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">REST APIs</span></div>
+      <p class="links"><a href="https://cinebook-eight-iota.vercel.app">Live demo →</a><a href="https://github.com/UtkarshShukla-dev01/ticket-booking-system">Code on GitHub →</a></p>
+      <p>Demo login: <code>demo@example.com</code> / <code>Demo@1234</code> — first load can take ~50 seconds while the free-tier backend wakes up.</p>
+    </div>
+
+    <div class="card">
+      <p class="status">Deployment in progress</p>
+      <h3>📋 Job Application Tracker</h3>
+      <p>The tool I use for my own job hunt: track applications through a saved → applied → OA → interview → offer/rejected pipeline, with status history, follow-up reminders, a dashboard with response rate, search/filter, Kanban board and CSV export.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span></div>
+      <p>Built and tested locally; live link coming once deployment finishes.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="skill"><h4>Languages</h4><p>JavaScript, C++, SQL, HTML5, CSS3</p></div>
+      <div class="skill"><h4>Frontend</h4><p>React (Vite, React Router), Bootstrap</p></div>
+      <div class="skill"><h4>Backend</h4><p>Node.js, Express, REST APIs, JWT auth</p></div>
+      <div class="skill"><h4>Database &amp; Tools</h4><p>PostgreSQL, Git, GitHub, Vercel, Render</p></div>
+      <div class="skill"><h4>Fundamentals</h4><p>Data Structures &amp; Algorithms, OOP, DBMS</p></div>
+      <div class="skill"><h4>Certification</h4><p>Frontend Developer (React) — HackerRank, 2025</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="card"><p>I'm a 2025 BE Computer Science graduate from Bennett University, Greater Noida. Instead of listing tutorial projects, I built one real application properly — database design, APIs, auth, booking logic, tests and deployment — and I'm building the second one now. I'm looking for a software developer role where I can contribute, learn from experienced engineers, and grow fast.</p></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card"><p class="links"><a href="mailto:utkarshshukla.cse@gmail.com">utkarshshukla.cse@gmail.com</a><a href="https://github.com/UtkarshShukla-dev01">GitHub</a><a href="https://www.linkedin.com/in/utkarsh-shukla-b33bb323b/">LinkedIn</a></p></div>
+  </section>
+
+  <footer>Built by Utkarsh Shukla · React, Node.js, PostgreSQL</footer>
+</div>
+</body>
 </html>
